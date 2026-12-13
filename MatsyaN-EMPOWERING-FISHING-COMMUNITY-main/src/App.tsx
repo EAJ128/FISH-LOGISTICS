@@ -14,7 +14,9 @@ const NAV = [['/', 'Home', FishSymbol], ['/dashboard', 'Dashboard', LayoutGrid],
 
 function ScrollTop() {
   const { pathname } = useLocation();
-  useEffect(() => window.scrollTo(0, 0), [pathname]);
+  useEffect(() => {
+    window.scrollTo(0, 0); // braces matter: newer browsers return a Promise here
+  }, [pathname]);
   return null;
 }
 
