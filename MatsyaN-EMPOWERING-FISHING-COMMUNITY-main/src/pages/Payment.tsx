@@ -5,16 +5,16 @@ import { Pledge, useStored } from '../store';
 
 export default function Payment() {
   const state = useLocation().state as { amount?: number; campaign?: string } | null;
-  const [, addPledge] = useStored<Pledge>('fl-pledges');
+  const [, addPledge, error] = useStored<Pledge>('pledges');
   const [done, setDone] = useState(false);
 
-  const submit = (e: FormEvent<HTMLFormElement>) => {
+  const submit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const f = new FormData(e.currentTarget);
     const amount = Number(f.get('amount'));
     if (!(amount > 0)) return;
-    addPledge({ id: Date.now(), name: String(f.get('name')).trim() || 'Anonymous', campaign: String(f.get('campaign')), amount, at: new Date().toLocaleDateString('en-IN') });
-    setDone(true);
+    const ok = await addPledge({ id: Date.now(), name: String(f.get('name')).trim() || 'Anonymous', campaign: String(f.get('campaign')), amount, at: new Date().toLocaleDateString('en-IN') });
+    if (ok) setDone(true);
   };
 
   return (
@@ -30,6 +30,7 @@ export default function Payment() {
               {['Emergency Relief Fund', 'New Fishing Boat for Community', 'Fishing Skills Training Program'].map((c) => <option key={c}>{c}</option>)}
             </select>
             <input name="amount" type="number" required min={1} defaultValue={state?.amount || ''} placeholder="Amount (₹)" className="field" />
+            {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
             <button className="btn w-full">Record Pledge</button>
           </form>
         )}

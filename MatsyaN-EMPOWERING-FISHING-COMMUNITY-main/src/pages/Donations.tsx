@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { DollarSign, Heart, School, Shield, Ship, Target, Users } from 'lucide-react';
 import { PageTitle, Panel, Stats } from '../ui';
-import { Pledge, useStored } from '../store';
+import { Pledge, SAVED_WHERE, useStored } from '../store';
 
 const CAMPAIGNS = [
   [Shield, 'Emergency Relief Fund', 'Urgent', 'Supporting fishing families affected by storms', 25000],
@@ -14,12 +14,13 @@ const inr = (n: number) => `₹${n.toLocaleString('en-IN')}`;
 
 export default function Donations() {
   const [amount, setAmount] = useState(0);
-  const [pledges] = useStored<Pledge>('fl-pledges');
+  const [pledges, , error] = useStored<Pledge>('pledges');
   const total = pledges.reduce((s, p) => s + p.amount, 0);
   return (
     <div className="wrap py-8">
       <PageTitle icon={Heart} title="Community Donations" sub="Support fishing communities and build a stronger future together" />
-      <p className="mb-6 rounded-lg bg-amber-100 p-3 text-sm text-amber-900">Pledges only: no payment gateway is connected, so no money is collected. Records are saved in this browser.</p>
+      <p className="mb-6 rounded-lg bg-amber-100 p-3 text-sm text-amber-900">Pledges only: no payment gateway is connected, so no money is collected. {SAVED_WHERE}</p>
+      {error && <p role="alert" className="mb-6 rounded-lg bg-red-100 p-3 text-sm text-red-800">{error}</p>}
       <Stats items={[[DollarSign, inr(total), 'Total Pledged'], [Heart, String(pledges.length), 'Pledges'], [Users, String(new Set(pledges.map((p) => p.name)).size), 'Supporters'], [Target, String(CAMPAIGNS.length), 'Campaigns']]} />
       <div className="grid gap-6 lg:grid-cols-3">
         <div className="space-y-6 lg:col-span-2">
