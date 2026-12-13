@@ -9,7 +9,7 @@ const CAPABILITIES = ['Weather guidance', 'Fishing spot suggestions', 'Market an
 function reply(q: string) {
   const t = q.toLowerCase();
   if (/spot|where/.test(t)) return 'Sample answer: the North Bay area, 15-20 km offshore, where recent reports show tuna activity.';
-  if (/weather|wind|storm/.test(t)) return 'I have no live weather feed. Check IMD and INCOIS forecasts before going to sea.';
+  if (/weather|wind|storm/.test(t)) return 'Open the Disaster Alerts page for the live wave and wind forecast, and check IMD and INCOIS before going to sea.';
   if (/sustain/.test(t)) return 'Use the right mesh size, release juveniles, respect seasonal fishing bans and never dump old nets.';
   if (/catch|price|market|data/.test(t)) return 'Sample answer: tuna and salmon lead your sample catch data this month.';
   return 'Ask me about fishing spots, weather, sustainable practices or your catch data.';

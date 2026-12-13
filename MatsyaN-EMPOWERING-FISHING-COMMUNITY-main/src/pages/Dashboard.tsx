@@ -1,11 +1,14 @@
 import { Clock, DollarSign, FishSymbol, MapPin, Users, Wind } from 'lucide-react';
-import { Panel, PageTitle, useNotify } from '../ui';
+import { Panel, PageTitle } from '../ui';
+import { PLACES, assess, useSea } from '../sea';
+import { Link } from 'react-router-dom';
 
 const STATS = [['Total Catches', '1,247', '+12%', FishSymbol], ['Revenue This Month', '$8,450', '+18%', DollarSign], ['Active Trips', '23', '+5%', MapPin], ['Community Members', '2,156', '+25%', Users]] as const;
 const ACTIVITY = [['Catch recorded', 'North Bay • 2 hours ago', '45kg Tuna'], ['Weather alert', 'East Coast • 4 hours ago', 'Strong winds'], ['Sale completed', 'Harbor Market • 6 hours ago', '$340'], ['Trip planned', 'Deep Waters • 8 hours ago', 'Tomorrow 6 AM']];
 
 export default function Dashboard() {
-  const notify = useNotify();
+  const { hours, loading } = useSea(PLACES[0]);
+  const now = hours[0];
   return (
     <div className="wrap py-8">
       <PageTitle title="Dashboard" sub="Welcome back! Here's what's happening with your fishing operations." />
@@ -19,10 +22,11 @@ export default function Dashboard() {
       </div>
       <div className="grid gap-6 lg:grid-cols-3">
         <Panel title="Current Conditions" icon={Wind}>
-          {[['Temperature', '24°C'], ['Wind Speed', '12 km/h'], ['Conditions', 'Favorable']].map(([k, v]) => (
+          {[['Temperature', now?.temp != null ? `${now.temp}°C` : '—'], ['Wind Speed', now?.wind != null ? `${now.wind} km/h` : '—'], ['Wave Height', now?.wave != null ? `${now.wave} m` : '—'], ['Next 24 h risk', loading ? 'Loading…' : assess(hours.slice(0, 24)).level]].map(([k, v]) => (
             <p key={k} className="flex justify-between py-2"><span className="muted">{k}</span><b>{v}</b></p>
           ))}
-          <button className="btn mt-3 w-full" onClick={() => notify('Demo: trip planning is not connected yet.')}>Plan Fishing Trip</button>
+          <p className="muted text-xs">Live forecast for Chennai from Open-Meteo.</p>
+          <Link to="/alerts" className="btn mt-3 w-full">Plan Fishing Trip</Link>
         </Panel>
         <Panel title="Recent Activity" sub="Your latest fishing operations and community updates" icon={Clock} className="lg:col-span-2">
           <div className="space-y-3">
