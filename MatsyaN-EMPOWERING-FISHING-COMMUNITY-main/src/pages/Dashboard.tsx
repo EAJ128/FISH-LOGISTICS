@@ -1,0 +1,37 @@
+import { Clock, DollarSign, FishSymbol, MapPin, Users, Wind } from 'lucide-react';
+import { Panel, PageTitle, useNotify } from '../ui';
+
+const STATS = [['Total Catches', '1,247', '+12%', FishSymbol], ['Revenue This Month', '$8,450', '+18%', DollarSign], ['Active Trips', '23', '+5%', MapPin], ['Community Members', '2,156', '+25%', Users]] as const;
+const ACTIVITY = [['Catch recorded', 'North Bay • 2 hours ago', '45kg Tuna'], ['Weather alert', 'East Coast • 4 hours ago', 'Strong winds'], ['Sale completed', 'Harbor Market • 6 hours ago', '$340'], ['Trip planned', 'Deep Waters • 8 hours ago', 'Tomorrow 6 AM']];
+
+export default function Dashboard() {
+  const notify = useNotify();
+  return (
+    <div className="wrap py-8">
+      <PageTitle title="Dashboard" sub="Welcome back! Here's what's happening with your fishing operations." />
+      <div className="mb-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
+        {STATS.map(([label, value, change, Icon]) => (
+          <div key={label} className="card">
+            <div className="muted flex justify-between text-sm">{label}<Icon size={16} className="text-[#1193d4]" /></div>
+            <p className="mt-2 text-2xl font-bold">{value}</p><p className="text-xs text-cyan-600">{change} from last month</p>
+          </div>
+        ))}
+      </div>
+      <div className="grid gap-6 lg:grid-cols-3">
+        <Panel title="Current Conditions" icon={Wind}>
+          {[['Temperature', '24°C'], ['Wind Speed', '12 km/h'], ['Conditions', 'Favorable']].map(([k, v]) => (
+            <p key={k} className="flex justify-between py-2"><span className="muted">{k}</span><b>{v}</b></p>
+          ))}
+          <button className="btn mt-3 w-full" onClick={() => notify('Demo: trip planning is not connected yet.')}>Plan Fishing Trip</button>
+        </Panel>
+        <Panel title="Recent Activity" sub="Your latest fishing operations and community updates" icon={Clock} className="lg:col-span-2">
+          <div className="space-y-3">
+            {ACTIVITY.map(([title, meta, value]) => (
+              <div key={title} className="row"><div><p className="font-semibold">{title}</p><p className="muted text-sm">{meta}</p></div><b className="text-cyan-600">{value}</b></div>
+            ))}
+          </div>
+        </Panel>
+      </div>
+    </div>
+  );
+}

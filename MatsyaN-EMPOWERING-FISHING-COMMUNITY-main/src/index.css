@@ -3,17 +3,19 @@
 @tailwind utilities;
 
 @layer base {
-  :root {
-    --background: 205 60% 8%;
-    --foreground: 195 40% 96%;
-    --border: 200 40% 22%;
-  }
+  :root { --border: 200 30% 89%; }
   * { @apply border-border; }
-  body { @apply bg-background text-foreground; }
+  body { @apply min-h-screen bg-gradient-to-br from-[#e3f3f9] to-white text-[#12244d]; }
 }
 
 @layer components {
-  .card { @apply rounded-xl border bg-white/5 p-4; }
-  .btn { @apply rounded-lg bg-cyan-600 px-4 py-2 text-sm font-semibold text-white hover:bg-cyan-500 disabled:opacity-40; }
-  .field { @apply w-full rounded-lg border bg-slate-950/60 px-3 py-2 text-sm outline-none focus:border-cyan-400; }
+  .wrap { @apply mx-auto max-w-6xl px-4; }
+  .card { @apply rounded-xl border bg-white p-6 shadow-sm; }
+  .grad { @apply bg-gradient-to-r from-[#1193d4] to-[#2adcec] text-white; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-[#1193d4] to-[#2adcec] px-5 py-2.5 text-sm font-semibold text-white transition hover:brightness-105; }
+  .btn2 { @apply inline-flex items-center justify-center gap-2 rounded-lg border bg-slate-50 px-4 py-2.5 text-sm font-semibold transition hover:bg-slate-100; }
+  .field { @apply w-full rounded-lg border bg-slate-50 px-3 py-2.5 text-sm outline-none focus:border-[#1193d4]; }
+  .muted { @apply text-slate-500; }
+  .h2 { @apply text-xl font-bold; }
+  .row { @apply flex items-center justify-between gap-3 rounded-lg bg-sky-50/60 p-3; }
 }

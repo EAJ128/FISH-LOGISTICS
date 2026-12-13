@@ -1,55 +1,60 @@
-import { useState } from 'react';
-import { Fish, LayoutDashboard, MessageCircle, TriangleAlert, Store } from 'lucide-react';
-import Market from './components/Market';
-import Alerts from './components/Alerts';
-import Dashboard from './components/Dashboard';
-import Chatbot from './components/Chatbot';
-import { LISTINGS, Listing, Order } from './data';
+import { useEffect, useState } from 'react';
+import { BrowserRouter, Link, NavLink, Route, Routes, useLocation } from 'react-router-dom';
+import { Bot, FishSymbol, Heart, LayoutGrid, ShoppingCart, TriangleAlert } from 'lucide-react';
+import { Notify } from './ui';
+import Home from './pages/Home';
+import Dashboard from './pages/Dashboard';
+import Assistant from './pages/Assistant';
+import Alerts from './pages/Alerts';
+import Donations from './pages/Donations';
+import Payment from './pages/Payment';
+import Marketplace from './pages/Marketplace';
 
-const TABS = [
-  { id: 'market', label: 'Market', icon: Store },
-  { id: 'alerts', label: 'Alerts', icon: TriangleAlert },
-  { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
-  { id: 'chat', label: 'Assistant', icon: MessageCircle },
-] as const;
+const NAV = [['/', 'Home', FishSymbol], ['/dashboard', 'Dashboard', LayoutGrid], ['/assistant', 'AI Assistant', Bot], ['/alerts', 'Disaster Alerts', TriangleAlert], ['/donations', 'Donations', Heart], ['/marketplace', 'Marketplace', ShoppingCart]] as const;
+
+function ScrollTop() {
+  const { pathname } = useLocation();
+  useEffect(() => window.scrollTo(0, 0), [pathname]);
+  return null;
+}
 
 export default function App() {
-  const [tab, setTab] = useState<(typeof TABS)[number]['id']>('market');
-  const [listings, setListings] = useState<Listing[]>(LISTINGS);
-  const [orders, setOrders] = useState<Order[]>([]);
-
-  const order = (id: number, kg: number) => {
-    const item = listings.find((l) => l.id === id);
-    if (!item || kg <= 0 || kg > item.kg) return;
-    setListings(listings.map((l) => (l.id === id ? { ...l, kg: l.kg - kg } : l)));
-    setOrders([{ id: Date.now(), fish: item.fish, kg, total: kg * item.pricePerKg, harbour: item.harbour }, ...orders]);
-  };
-  const addListing = (l: Omit<Listing, 'id'>) => setListings([{ ...l, id: Date.now() }, ...listings]);
+  const [toast, setToast] = useState('');
+  useEffect(() => {
+    if (!toast) return;
+    const t = setTimeout(() => setToast(''), 6000);
+    return () => clearTimeout(t);
+  }, [toast]);
 
   return (
-    <div className="min-h-screen">
-      <header className="border-b">
-        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-4">
-          <h1 className="flex items-center gap-2 text-xl font-bold text-cyan-300"><Fish /> Fish Logistics</h1>
-          <nav className="flex flex-wrap gap-1">
-            {TABS.map(({ id, label, icon: Icon }) => (
-              <button key={id} onClick={() => setTab(id)}
-                className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm ${tab === id ? 'bg-cyan-600 text-white' : 'text-slate-300 hover:bg-white/10'}`}>
-                <Icon size={15} /> {label}
-              </button>
-            ))}
-          </nav>
-        </div>
-      </header>
-      <p className="bg-amber-500/15 px-4 py-2 text-center text-xs text-amber-200">
-        Demo with sample data. Alerts are examples only: check official IMD and INCOIS warnings before going to sea.
-      </p>
-      <main className="mx-auto max-w-5xl px-4 py-6">
-        {tab === 'market' && <Market listings={listings} onOrder={order} onAdd={addListing} />}
-        {tab === 'alerts' && <Alerts />}
-        {tab === 'dashboard' && <Dashboard listings={listings} orders={orders} />}
-        {tab === 'chat' && <Chatbot listings={listings} />}
-      </main>
-    </div>
+    <Notify.Provider value={setToast}>
+      <BrowserRouter>
+        <ScrollTop />
+        <header className="grad sticky top-0 z-10 shadow-lg shadow-sky-100">
+          <div className="wrap flex flex-wrap items-center justify-between gap-2 py-4">
+            <Link to="/" className="flex items-center gap-2 text-2xl font-bold"><FishSymbol size={30} />Fish Logistics</Link>
+            <nav className="flex flex-wrap gap-1">
+              {NAV.map(([to, label, Icon]) => (
+                <NavLink key={to} to={to} end className={({ isActive }) => `flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold ${isActive ? 'bg-white/25' : 'hover:bg-white/15'}`}><Icon size={16} />{label}</NavLink>
+              ))}
+            </nav>
+          </div>
+        </header>
+        <main>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/dashboard" element={<Dashboard />} />
+            <Route path="/assistant" element={<Assistant />} />
+            <Route path="/alerts" element={<Alerts />} />
+            <Route path="/donations" element={<Donations />} />
+            <Route path="/payment" element={<Payment />} />
+            <Route path="/marketplace" element={<Marketplace />} />
+            <Route path="*" element={<Home />} />
+          </Routes>
+        </main>
+        <footer className="muted px-4 py-6 text-center text-xs">Demo project with sample data.</footer>
+        {toast && <p role="status" className="fixed bottom-4 left-1/2 z-20 w-max max-w-[90vw] -translate-x-1/2 rounded-lg bg-[#12244d] px-4 py-3 text-sm text-white shadow-xl">{toast}</p>}
+      </BrowserRouter>
+    </Notify.Provider>
   );
 }
