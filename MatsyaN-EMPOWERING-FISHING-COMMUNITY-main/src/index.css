@@ -1,0 +1,19 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 205 60% 8%;
+    --foreground: 195 40% 96%;
+    --border: 200 40% 22%;
+  }
+  * { @apply border-border; }
+  body { @apply bg-background text-foreground; }
+}
+
+@layer components {
+  .card { @apply rounded-xl border bg-white/5 p-4; }
+  .btn { @apply rounded-lg bg-cyan-600 px-4 py-2 text-sm font-semibold text-white hover:bg-cyan-500 disabled:opacity-40; }
+  .field { @apply w-full rounded-lg border bg-slate-950/60 px-3 py-2 text-sm outline-none focus:border-cyan-400; }
+}
