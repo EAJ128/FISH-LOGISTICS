@@ -66,7 +66,7 @@ export default function SeaAnalysis({ className = '' }: { className?: string }) 
           </div>
           <p className="muted mt-4 text-xs">
             Updated {at}. Data: <a className="underline" href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> weather and marine models.
-            Coastal accuracy is limited. Risk levels are a simple rule of thumb, not an official warning. Always check IMD and INCOIS before going to sea.
+            Check IMD and INCOIS before going to sea.
           </p>
         </>
       )}

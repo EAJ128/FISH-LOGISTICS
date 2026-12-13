@@ -22,7 +22,6 @@ export default function Payment() {
       <Link to="/donations" className="btn">Back to Donations</Link>
       <div className="card mx-auto mt-8 max-w-lg">
         <h1 className="h2 flex items-center gap-2"><Heart />Make a Pledge</h1>
-        <p className="mt-3 rounded-lg bg-amber-100 p-3 text-sm text-amber-900">No money is collected and no card details are needed.</p>
         {done ? <p role="status" className="mt-4 font-semibold text-emerald-700">Pledge recorded. Thank you.</p> : (
           <form onSubmit={submit} className="mt-4 space-y-4">
             <input name="name" placeholder="Your name (optional)" maxLength={40} className="field" />

@@ -17,7 +17,7 @@ function reply(q: string) {
 const now = () => new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
 
 export default function Assistant() {
-  const [log, setLog] = useState([{ me: false, at: now(), text: "Hello! I'm your fishing assistant (demo). How can I assist you today?" }]);
+  const [log, setLog] = useState([{ me: false, at: now(), text: "Hello! I'm your fishing assistant. How can I assist you today?" }]);
   const [text, setText] = useState('');
   const ask = (q: string) => {
     if (!q.trim()) return;
@@ -26,7 +26,7 @@ export default function Assistant() {
   };
   return (
     <div className="wrap py-8">
-      <PageTitle icon={Bot} title="AI Assistant" sub="Insights for your fishing operations (scripted demo)" />
+      <PageTitle icon={Bot} title="AI Assistant" sub="Insights for your fishing operations" />
       <div className="grid gap-6 lg:grid-cols-3">
         <Panel title="Chat with AI Assistant" sub="Ask about weather, fishing spots, market trends and more" icon={MessageSquare} className="lg:col-span-2">
           <div className="h-96 space-y-3 overflow-y-auto">

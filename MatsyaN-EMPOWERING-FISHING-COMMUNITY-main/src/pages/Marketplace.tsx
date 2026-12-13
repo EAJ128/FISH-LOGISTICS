@@ -1,7 +1,7 @@
 import { FormEvent, useState } from 'react';
 import { DollarSign, Filter, FishSymbol, Plus, ShoppingCart, TrendingUp, Users } from 'lucide-react';
 import { PageTitle, Stats, useNotify } from '../ui';
-import { Order, Product, SAVED_WHERE, useStored } from '../store';
+import { Order, Product, useStored } from '../store';
 
 const CATEGORIES = ['All', 'Fresh Fish', 'Frozen', 'Processed', 'Equipment', 'Bait'];
 const inr = (n: number) => `₹${n.toLocaleString('en-IN')}`;
@@ -27,7 +27,6 @@ export default function Marketplace() {
   return (
     <div className="wrap py-8">
       <PageTitle icon={ShoppingCart} title="Sustainable Marketplace" sub="Connect directly with buyers and sellers for fresh, sustainable seafood" />
-      <p className="mb-6 rounded-lg bg-amber-100 p-3 text-sm text-amber-900">No payments are taken. {SAVED_WHERE}</p>
       {(itemError || orderError) && <p role="alert" className="mb-6 rounded-lg bg-red-100 p-3 text-sm text-red-800">{itemError || orderError}</p>}
       <Stats items={[[ShoppingCart, String(items.length), 'Active Listings'], [DollarSign, inr(orders.reduce((s, o) => s + o.amount, 0)), 'Order Value'], [Users, String(new Set(items.map((i) => i.seller)).size), 'Sellers'], [TrendingUp, String(orders.length), 'Orders']]} />
       <div className="grid gap-6 lg:grid-cols-4">
@@ -56,7 +55,7 @@ export default function Marketplace() {
                 <FishSymbol size={36} className="text-[#1193d4]" />
                 <h3 className="mt-3 font-semibold">{p.name}</h3><p className="muted text-sm">{p.seller} • {p.cat}</p>
                 <p className="my-3 text-xl font-bold text-[#1193d4]">{inr(p.price)}</p>
-                <button className="btn w-full" onClick={async () => { if (await addOrder({ id: Date.now(), product: p.name, amount: p.price, at: new Date().toLocaleDateString('en-IN') })) notify(`Order request saved for ${p.name}. Nothing was charged.`); }}>Request Order</button>
+                <button className="btn w-full" onClick={async () => { if (await addOrder({ id: Date.now(), product: p.name, amount: p.price, at: new Date().toLocaleDateString('en-IN') })) notify(`Order request saved for ${p.name}.`); }}>Request Order</button>
               </div>
             ))}
           </div>
