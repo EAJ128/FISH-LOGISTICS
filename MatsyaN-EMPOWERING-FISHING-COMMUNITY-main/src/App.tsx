@@ -54,7 +54,7 @@ export default function App() {
             <Route path="*" element={<Home />} />
           </Routes>
         </main>
-        <footer className="muted px-4 py-6 text-center text-xs">Demo project with sample data.</footer>
+        <footer className="muted px-4 py-6 text-center text-xs">No payments are taken on this site.</footer>
         {toast && <p role="status" className="fixed bottom-4 left-1/2 z-20 w-max max-w-[90vw] -translate-x-1/2 rounded-lg bg-[#12244d] px-4 py-3 text-sm text-white shadow-xl">{toast}</p>}
       </BrowserRouter>
     </Notify.Provider>

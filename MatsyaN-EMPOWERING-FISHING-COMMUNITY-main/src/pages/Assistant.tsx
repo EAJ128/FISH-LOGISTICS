@@ -3,15 +3,15 @@ import { Bot, Cloud, FishSymbol, Lightbulb, MessageSquare, Navigation, Send, Tre
 import { PageTitle, Panel } from '../ui';
 
 const QUICK = [[Navigation, "What's the best fishing spot for today?"], [Cloud, 'Check weather conditions for tomorrow'], [FishSymbol, 'Recommend sustainable fishing practices'], [TrendingUp, 'Analyze my recent catch data']] as const;
-const CAPABILITIES = ['Weather guidance', 'Fishing spot suggestions', 'Market and pricing insights', 'Sustainable fishing guidance'];
+const CAPABILITIES = ['Weather guidance', 'Fishing safety pointers', 'Market and pricing insights', 'Sustainable fishing guidance'];
 
 // Scripted demo replies; no AI service is connected.
 function reply(q: string) {
   const t = q.toLowerCase();
-  if (/spot|where/.test(t)) return 'Sample answer: the North Bay area, 15-20 km offshore, where recent reports show tuna activity.';
+  if (/spot|where/.test(t)) return 'I have no fish-location data. Ask local fishers, check INCOIS fishing zone advisories, and check the sea forecast on the Disaster Alerts page first.';
   if (/weather|wind|storm/.test(t)) return 'Open the Disaster Alerts page for the live wave and wind forecast, and check IMD and INCOIS before going to sea.';
   if (/sustain/.test(t)) return 'Use the right mesh size, release juveniles, respect seasonal fishing bans and never dump old nets.';
-  if (/catch|price|market|data/.test(t)) return 'Sample answer: tuna and salmon lead your sample catch data this month.';
+  if (/catch|price|market|data/.test(t)) return 'Open the Dashboard for current listings, order requests and pledges, or the Marketplace for prices.';
   return 'Ask me about fishing spots, weather, sustainable practices or your catch data.';
 }
 const now = () => new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
