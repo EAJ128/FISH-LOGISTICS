@@ -1,6 +1,7 @@
 import { FormEvent, useState } from 'react';
 import { DollarSign, Filter, FishSymbol, Plus, ShoppingCart, TrendingUp, Users } from 'lucide-react';
 import { PageTitle, Stats, useNotify } from '../ui';
+import { CATALOGUE } from '../catalogue';
 import { Order, Product, useStored } from '../store';
 
 const CATEGORIES = ['All', 'Fresh Fish', 'Frozen', 'Processed', 'Equipment', 'Bait'];
@@ -8,7 +9,8 @@ const inr = (n: number) => `₹${n.toLocaleString('en-IN')}`;
 
 export default function Marketplace() {
   const notify = useNotify();
-  const [items, addItem, itemError] = useStored<Product>('products');
+  const [listed, addItem, itemError] = useStored<Product>('products');
+  const items: (Product & { image?: string })[] = [...listed, ...CATALOGUE];
   const [orders, addOrder, orderError] = useStored<Order>('orders');
   const [query, setQuery] = useState('');
   const [cat, setCat] = useState('All');
@@ -52,7 +54,8 @@ export default function Marketplace() {
           <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
             {shown.map((p) => (
               <div key={p.id} className="card !p-5">
-                <FishSymbol size={36} className="text-[#1193d4]" />
+                {p.image ? <img src={p.image} alt={p.name} loading="lazy" className="aspect-[20/13] w-full rounded-lg object-cover" />
+                  : <span className="flex aspect-[20/13] w-full items-center justify-center rounded-lg bg-sky-50"><FishSymbol size={48} className="text-[#1193d4]" /></span>}
                 <h3 className="mt-3 font-semibold">{p.name}</h3><p className="muted text-sm">{p.seller} • {p.cat}</p>
                 <p className="my-3 text-xl font-bold text-[#1193d4]">{inr(p.price)}</p>
                 <button className="btn w-full" onClick={async () => { if (await addOrder({ id: Date.now(), product: p.name, amount: p.price, at: new Date().toLocaleDateString('en-IN') })) notify(`Order request saved for ${p.name}.`); }}>Request Order</button>
