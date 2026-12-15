@@ -67,3 +67,16 @@ export function useStored<T extends { id: number }>(table: 'pledges' | 'products
 
   return [items, add, error] as const;
 }
+
+export interface Delivery { name: string; phone: string; address: string; payment: string; items: string; total: number }
+
+// Buyer contact details are write-only for visitors (see supabase.sql) and never kept in the browser.
+export async function saveDelivery(d: Delivery): Promise<boolean> {
+  if (!SHARED) return true;
+  try {
+    await api('deliveries', { method: 'POST', body: JSON.stringify(d) });
+    return true;
+  } catch {
+    return false;
+  }
+}

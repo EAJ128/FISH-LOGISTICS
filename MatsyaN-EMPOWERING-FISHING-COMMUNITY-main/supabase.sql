@@ -32,3 +32,19 @@ create policy "add" on public.products for insert to anon with check (true);
 create policy "read" on public.orders for select to anon using (true);
 create policy "add" on public.orders for insert to anon with check (true);
 grant select, insert on public.pledges, public.products, public.orders to anon;
+
+-- Delivery details for marketplace orders.
+create table public.deliveries (
+  id bigint generated always as identity primary key,
+  name text not null check (char_length(name) between 1 and 40),
+  phone text not null check (phone ~ '^[0-9]{10}$'),
+  address text not null check (char_length(address) between 5 and 200),
+  payment text not null check (char_length(payment) between 1 and 30),
+  items text not null check (char_length(items) between 1 and 2000),
+  total numeric not null check (total > 0),
+  created_at timestamptz not null default now()
+);
+-- Visitors can add delivery details but cannot read them. View them in the Supabase Table Editor.
+alter table public.deliveries enable row level security;
+create policy "add" on public.deliveries for insert to anon with check (true);
+grant insert on public.deliveries to anon;
