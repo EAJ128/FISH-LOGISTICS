@@ -1,3 +1,4 @@
+import { useT } from '../lang';
 import { FormEvent, useState } from 'react';
 import { DollarSign, Filter, FishSymbol, Minus, Plus, ShoppingCart, TrendingUp, Users } from 'lucide-react';
 import { PageTitle, Stats } from '../ui';
@@ -11,6 +12,7 @@ const MAX_ORDER = 100000; // same limit as the orders table
 const inr = (n: number) => `₹${n.toLocaleString('en-IN')}`;
 
 export default function Marketplace() {
+  const t = useT();
   const [listed, addItem, itemError] = useStored<Product>('products');
   const items: (Product & { image?: string })[] = [...listed, ...CATALOGUE];
   const [orders, addOrder, orderError] = useStored<Order>('orders');
@@ -18,7 +20,7 @@ export default function Marketplace() {
   const [cat, setCat] = useState('All');
   const [sort, setSort] = useState(false);
   const [adding, setAdding] = useState(false);
-  const shown = items.filter((p) => (cat === 'All' || p.cat === cat) && p.name.toLowerCase().includes(query.toLowerCase()));
+  const shown = items.filter((p) => (cat === 'All' || p.cat === cat) && `${p.name} ${t(p.name)}`.toLowerCase().includes(query.toLowerCase()));
   if (sort) shown.sort((a, b) => a.price - b.price);
 
   const [cart, setCart] = useState<Record<number, number>>({});
@@ -56,50 +58,50 @@ export default function Marketplace() {
 
   return (
     <div className="wrap py-8">
-      <PageTitle icon={ShoppingCart} title="Sustainable Marketplace" sub="Connect directly with buyers and sellers for fresh, sustainable seafood" />
-      {(itemError || orderError) && <p role="alert" className="mb-6 rounded-lg bg-red-100 p-3 text-sm text-red-800">{itemError || orderError}</p>}
-      <Stats items={[[ShoppingCart, String(items.length), 'Active Listings'], [DollarSign, inr(orders.reduce((s, o) => s + o.amount, 0)), 'Order Value'], [Users, String(new Set(items.map((i) => i.seller)).size), 'Sellers'], [TrendingUp, String(orders.length), 'Orders']]} />
+      <PageTitle icon={ShoppingCart} title={t('Sustainable Marketplace')} sub={t('Connect directly with buyers and sellers for fresh, sustainable seafood')} />
+      {(itemError || orderError) && <p role="alert" className="mb-6 rounded-lg bg-red-100 p-3 text-sm text-red-800">{t(itemError || orderError)}</p>}
+      <Stats items={[[ShoppingCart, String(items.length), t('Active Listings')], [DollarSign, inr(orders.reduce((s, o) => s + o.amount, 0)), t('Order Value')], [Users, String(new Set(items.map((i) => i.seller)).size), t('Sellers')], [TrendingUp, String(orders.length), t('Orders')]]} />
       <div className="grid gap-6 lg:grid-cols-4">
         <aside className="card h-fit">
-          <h2 className="h2 flex items-center gap-2"><Filter size={18} />Filters</h2>
-          <input className="field my-4" placeholder="Search products..." value={query} onChange={(e) => setQuery(e.target.value)} />
-          {CATEGORIES.map((c) => <button key={c} onClick={() => setCat(c)} className={`block w-full rounded-lg px-3 py-2 text-left text-sm font-semibold ${cat === c ? 'bg-[#1193d4] text-white' : 'hover:bg-sky-50'}`}>{c}</button>)}
-          <button className="btn mt-4 w-full" onClick={() => setAdding(!adding)}><Plus size={16} />List Product</button>
+          <h2 className="h2 flex items-center gap-2"><Filter size={18} />{t('Filters')}</h2>
+          <input className="field my-4" placeholder={t('Search products...')} value={query} onChange={(e) => setQuery(e.target.value)} />
+          {CATEGORIES.map((c) => <button key={c} onClick={() => setCat(c)} className={`block w-full rounded-lg px-3 py-2 text-left text-sm font-semibold ${cat === c ? 'bg-[#1193d4] text-white' : 'hover:bg-sky-50'}`}>{t(c)}</button>)}
+          <button className="btn mt-4 w-full" onClick={() => setAdding(!adding)}><Plus size={16} />{t('List Product')}</button>
         </aside>
         <div className="lg:col-span-3">
-          <div className="mb-4 flex flex-wrap items-center justify-between gap-2"><h2 className="h2">Available Products ({shown.length})</h2>
-            <button className="btn2" onClick={() => setSort(true)}>Sort by Price</button></div>
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2"><h2 className="h2">{t('Available Products')} ({shown.length})</h2>
+            <button className="btn2" onClick={() => setSort(true)}>{t('Sort by Price')}</button></div>
           {adding && (
             <form onSubmit={add} className="card mb-4 grid gap-2 sm:grid-cols-5">
-              <input name="name" required placeholder="Product name" className="field" />
-              <input name="seller" required placeholder="Your name" className="field" />
-              <input name="price" required type="number" step="0.01" min="0.01" placeholder="Price (₹)" className="field" />
-              <select name="cat" className="field">{CATEGORIES.slice(1).map((c) => <option key={c}>{c}</option>)}</select>
-              <button className="btn">Add</button>
+              <input name="name" required placeholder={t('Product name')} className="field" />
+              <input name="seller" required placeholder={t('Your name')} className="field" />
+              <input name="price" required type="number" step="0.01" min="0.01" placeholder={t('Price (₹)')} className="field" />
+              <select name="cat" className="field">{CATEGORIES.slice(1).map((c) => <option key={c} value={c}>{t(c)}</option>)}</select>
+              <button className="btn">{t('Add')}</button>
             </form>
           )}
-          {shown.length === 0 && <p className="card muted">No products yet. Use "List Product" to add the first one.</p>}
+          {shown.length === 0 && <p className="card muted">{t('No products yet. Use "List Product" to add the first one.')}</p>}
           <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
             {shown.map((p) => (
               <div key={p.id} className="card !p-5">
-                {p.image ? <img src={p.image} alt={p.name} loading="lazy" className="aspect-[20/13] w-full rounded-lg object-cover" />
+                {p.image ? <img src={p.image} alt={t(p.name)} loading="lazy" className="aspect-[20/13] w-full rounded-lg object-cover" />
                   : <span className="flex aspect-[20/13] w-full items-center justify-center rounded-lg bg-sky-50"><FishSymbol size={48} className="text-[#1193d4]" /></span>}
-                <h3 className="mt-3 font-semibold">{p.name}</h3><p className="muted text-sm">{p.seller} • {p.cat}</p>
-                <p className="my-3 text-xl font-bold text-[#1193d4]">{inr(p.price)} <span className="muted text-sm font-normal">/ {unitOf(p.cat)}</span></p>
+                <h3 className="mt-3 font-semibold">{t(p.name)}</h3><p className="muted text-sm">{t(p.seller)} • {t(p.cat)}</p>
+                <p className="my-3 text-xl font-bold text-[#1193d4]">{inr(p.price)} <span className="muted text-sm font-normal">/ {t(unitOf(p.cat))}</span></p>
                 {cart[p.id] > 0 ? (
                   <div className="flex items-center justify-between gap-2">
-                    <button className="btn2" aria-label={`Less ${p.name}`} onClick={() => setQty(p.id, cart[p.id] - 1)}><Minus size={16} /></button>
-                    <label className="flex items-center gap-1 text-sm"><input type="number" min={1} max={100} aria-label={`Quantity of ${p.name}`} value={cart[p.id]} onChange={(e) => setQty(p.id, Number(e.target.value))} className="field !w-20 text-center" />{unitOf(p.cat)}</label>
-                    <button className="btn2" aria-label={`More ${p.name}`} onClick={() => setQty(p.id, cart[p.id] + 1)}><Plus size={16} /></button>
+                    <button className="btn2" aria-label={t('Less {name}', { name: t(p.name) })} onClick={() => setQty(p.id, cart[p.id] - 1)}><Minus size={16} /></button>
+                    <label className="flex items-center gap-1 text-sm"><input type="number" min={1} max={100} aria-label={t('Quantity of {name}', { name: t(p.name) })} value={cart[p.id]} onChange={(e) => setQty(p.id, Number(e.target.value))} className="field !w-20 text-center" />{t(unitOf(p.cat))}</label>
+                    <button className="btn2" aria-label={t('More {name}', { name: t(p.name) })} onClick={() => setQty(p.id, cart[p.id] + 1)}><Plus size={16} /></button>
                   </div>
-                ) : <button className="btn w-full" onClick={() => setQty(p.id, 1)}><ShoppingCart size={16} />Add to Cart</button>}
+                ) : <button className="btn w-full" onClick={() => setQty(p.id, 1)}><ShoppingCart size={16} />{t('Add to Cart')}</button>}
               </div>
             ))}
           </div>
           {lines.length > 0 && (
             <div className="card sticky bottom-4 mt-4 flex flex-wrap items-center justify-between gap-3 !p-4 shadow-xl">
-              <p className="font-semibold">{lines.length} item{lines.length > 1 ? 's' : ''} in cart · {inr(total)}{total > MAX_ORDER && <span className="block text-sm text-red-700">Orders are limited to {inr(MAX_ORDER)}.</span>}</p>
-              <button className="btn" disabled={total > MAX_ORDER} onClick={() => { setPayError(''); setPaying(lines); }}>Proceed to Payment</button>
+              <p className="font-semibold">{t('Items in cart: {n}', { n: lines.length })} · {inr(total)}{total > MAX_ORDER && <span className="block text-sm text-red-700">{t('Orders are limited to {max}.', { max: inr(MAX_ORDER) })}</span>}</p>
+              <button className="btn" disabled={total > MAX_ORDER} onClick={() => { setPayError(''); setPaying(lines); }}>{t('Proceed to Payment')}</button>
             </div>
           )}
         </div>
