@@ -23,31 +23,3 @@ A web platform for fishing communities: live sea forecasts and safety informatio
 
 Vite 5, React 18, TypeScript, Tailwind CSS 3, React Router, Recharts, lucide-react. Records are stored with Supabase (plain REST) when configured, otherwise in the visitor's browser. Deployed on Vercel.
 
-## Run locally
-
-The app lives in `MatsyaN-EMPOWERING-FISHING-COMMUNITY-main/`.
-
-```bash
-cd MatsyaN-EMPOWERING-FISHING-COMMUNITY-main
-npm install
-npm run dev
-```
-
-## Configuration (optional)
-
-Set these as environment variables (Vercel: Project Settings, Environment Variables):
-
-| Variable | Purpose |
-| --- | --- |
-| `VITE_SUPABASE_URL` | Supabase project URL, so pledges, listings and orders are shared between visitors |
-| `VITE_SUPABASE_ANON_KEY` | Supabase **anon** (public) key. Never use the service-role key |
-| `VITE_UPI_ID` | Your UPI ID, to add a "UPI (pay now)" option |
-
-Run `MatsyaN-EMPOWERING-FISHING-COMMUNITY-main/supabase.sql` once in the Supabase SQL Editor to create the tables. Delivery details are write-only for visitors; view them in the Supabase Table Editor.
-
-## Notes
-
-- Product prices and images in `src/catalogue.ts` are placeholders (drawn illustrations).
-- No payment gateway is connected: the site does not take card payments and cannot confirm UPI payments.
-- Tamil text was written without a native review.
-- Weather data: Open-Meteo (free for non-commercial use, attribution required).
